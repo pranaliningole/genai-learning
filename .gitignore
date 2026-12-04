@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets (for later, when API keys appear)
+.env
+
+# Editor settings
+.vscode/
