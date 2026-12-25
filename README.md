@@ -1,37 +1,84 @@
 # GenAI Learning
 
-A public record of my journey into Generative AI engineering: small, working projects built step by step, from Python fundamentals to APIs, and next to databases and LLM applications.
+My journey into Generative AI engineering, one working project at a time: from Python fundamentals to a Retrieval-Augmented Generation (RAG) app that answers questions from a PDF.
 
-## About me
-I'm a student building a strong foundation in Python and backend skills so I can work as a GenAI engineer. I learn by building: every folder here is a project I wrote, tested and fixed myself. SQL is my next topic, followed by FastAPI and LLM-based projects.
+## Featured project: Government Scheme Navigator
+
+A RAG assistant that helps students find government scholarships and check eligibility, with answers cited by source file and page. It lives in its own repository: **[government-scheme-navigator](https://github.com/pranaliningole/government-scheme-navigator)**
+
+## In this repository: Ask your PDF
+
+Upload a PDF and ask questions about it in a chat interface. The assistant is instructed to answer only from the document, and to say so when the answer is not there.
+
+```
+PDF → text chunks → embeddings → ChromaDB
+Question → MMR retrieval (4 chunks) → prompt + Gemini → answer
+```
+
+- **Chunking:** 1000 characters with 200 overlap
+- **Embeddings:** `all-MiniLM-L6-v2`, run locally
+- **Retrieval:** Maximal Marginal Relevance, to get relevant but varied chunks
+- **LLM:** Google Gemini
+- **Separate storage per PDF:** each file gets its own collection, so documents never mix
 
 ## Projects
 
-| Project | What it does | Skills used |
+| Project | What it does | Skills |
 |---|---|---|
-| [01-api-basics](./01-api-basics) | Two small command-line tools that use public APIs: one fetches a random user's username and country, the other takes a city name and shows its live temperature, wind speed and humidity. | Python, `requests`, REST APIs, JSON parsing, error handling, timeouts |
-| [02-TaskManagerCLI](./02-TaskManagerCLI) | Menu-driven task manager in the terminal: add, view, edit, delete and complete tasks, and list pending ones. | Python, OOP (classes), menu loop, input validation |
-| [03-JSON](./03-JSON) | The same task manager upgraded to save and load tasks from a JSON file, so tasks are still there after the program restarts. | Python, JSON storage, file handling |
+| [01-TaskManagerCLI](./01-TaskManagerCLI) | Add, view, edit, delete and complete tasks in the terminal | Python, OOP, input validation |
+| [02-JSON](./02-JSON) | Task manager that keeps tasks after restart | JSON, file handling, error handling |
+| [03-pdf-chatbot](./03-pdf-chatbot) | Terminal chatbot over a PDF | LangChain, ChromaDB, RAG, prompt engineering |
+| [04-pdf-chatbot-UI](./04-pdf-chatbot-UI) | Web app to upload any text-based PDF and chat with it | Streamlit, caching, session state |
 
-## What I've learned so far
-- Structuring a program with a class and a menu instead of one long script
-- Validating user input so the program doesn't crash on bad data
-- Saving and loading data with JSON
-- Calling real APIs, reading the response and handling errors
-- Using Git and GitHub to publish and organise my work
+## Getting started
+
+```bash
+git clone https://github.com/pranaliningole/genai-learning.git
+cd genai-learning
+python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+For the chatbots, create a `.env` file in the root folder:
+
+```
+GOOGLE_API_KEY=your_api_key_here
+```
+
+### Run the projects
+
+```bash
+python 01-TaskManagerCLI/TaskManager.py
+python 02-JSON/TaskManageWithJSON.py
+streamlit run 04-pdf-chatbot-UI/UI_main.py
+```
+
+For `03-pdf-chatbot`, first update the file paths in `create_database.py` and `main.py` to match your computer, and place your PDF in `03-pdf-chatbot/document/`. Then run:
+
+```bash
+python 03-pdf-chatbot/create_database.py
+python 03-pdf-chatbot/main.py
+```
+
+## Limitations
+
+- Scanned (image-only) PDFs are not supported.
+- Each question is answered on its own; the model does not use earlier chat messages.
 
 ## Roadmap
-- [x] Python basics and a CLI project
-- [x] Working with JSON and public APIs
-- [ ] SQL basics
-- [ ] FastAPI: build my own API
-- [ ] LLM APIs, prompt engineering and structured outputs
-- [ ] RAG chatbot over PDFs
+
+- [x] Python basics and CLI projects
+- [x] JSON and file handling
+- [x] LLM APIs and prompt engineering
+- [x] RAG chatbot over PDFs, with a web UI
+- [ ] SQL
+- [ ] FastAPI
+- [ ] Structured outputs
 - [ ] Agent with tool calling
 
-## Connect With Me
+## Connect
 
-- **LinkedIn:** [pranali-n-ingole](https://www.linkedin.com/in/pranali-n-ingole/)
-- **GitHub:** [pranaliningole](https://github.com/pranaliningole)
+I'm a student looking for **GenAI internship opportunities**.
 
-Open to GenAI internship opportunities.
+[LinkedIn](https://www.linkedin.com/in/pranali-n-ingole/) · [GitHub](https://github.com/pranaliningole)
