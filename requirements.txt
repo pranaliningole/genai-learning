@@ -1,0 +1,67 @@
+
+# ==============================
+# Core RAG Framework
+# ==============================
+langchain
+langchain-community
+langchain-core
+langchain-text-splitters
+langchain-chroma
+
+# ==============================
+# Vector Database
+# ==============================
+chromadb
+
+# ==============================
+# AI Models - Mistral & Gemini
+# ==============================
+mistralai
+google-genai
+langchain-mistralai
+langchain-google-genai
+
+# ==============================
+# Embedding Models
+# ==============================
+sentence-transformers
+
+# ==============================
+# Document Loaders
+# ==============================
+pypdf
+python-docx
+docx2txt
+beautifulsoup4
+unstructured
+
+# ==============================
+# Data Processing
+# ==============================
+numpy
+pandas
+tiktoken
+
+# ==============================
+# Environment & Configuration
+# ==============================
+python-dotenv
+pydantic
+
+# ==============================
+# Backend - API Development
+# ==============================
+fastapi
+uvicorn[standard]
+python-multipart
+
+# ==============================
+# Frontend
+# ==============================
+streamlit
+
+# ==============================
+# HTTP & Utilities
+# ==============================
+httpx
+tenacity

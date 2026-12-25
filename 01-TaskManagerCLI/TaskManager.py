@@ -165,11 +165,6 @@ class TaskManage():
             break
             
 
-        
-
-             
-
-
 def main():
     manage = TaskManage()
     

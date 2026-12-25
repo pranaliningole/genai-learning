@@ -12,7 +12,7 @@ class TaskManage():
     def LoadTask(self):
         try:
             with open("task.json", "r") as file:
-                self.task = json.load("task.json")
+                self.task = json.load(file)
         except(FileNotFoundError, json.JSONDecodeError):
             self.task = []
 
@@ -156,8 +156,7 @@ class TaskManage():
                     print("Title cannot be empty.")
                     continue
 
-                
-                if any(task['title'].lower == newtitle.lower() and task is not editchoice for task in self.task):
+                if any(task['title'].lower() == newtitle.lower() and task is not editchoice for task in self.task):
                     print(f"{newtitle} is already in your task list.")
                     continue
 
@@ -176,7 +175,6 @@ class TaskManage():
             print("Task updated successfully!!\n")
             break
                    
-
 
 def main():
     manage = TaskManage()
