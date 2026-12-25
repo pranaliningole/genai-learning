@@ -2,11 +2,7 @@
 
 My journey into Generative AI engineering, one working project at a time: from Python fundamentals to a Retrieval-Augmented Generation (RAG) app that answers questions from a PDF.
 
-## Featured project: Government Scheme Navigator
-
-A RAG assistant that helps students find government scholarships and check eligibility, with answers cited by source file and page. It lives in its own repository: **[government-scheme-navigator](https://github.com/pranaliningole/government-scheme-navigator)**
-
-## In this repository: Ask your PDF
+## Highlight: Ask your PDF
 
 Upload a PDF and ask questions about it in a chat interface. The assistant is instructed to answer only from the document, and to say so when the answer is not there.
 
@@ -27,8 +23,7 @@ Question → MMR retrieval (4 chunks) → prompt + Gemini → answer
 |---|---|---|
 | [01-TaskManagerCLI](./01-TaskManagerCLI) | Add, view, edit, delete and complete tasks in the terminal | Python, OOP, input validation |
 | [02-JSON](./02-JSON) | Task manager that keeps tasks after restart | JSON, file handling, error handling |
-| [03-pdf-chatbot](./03-pdf-chatbot) | Terminal chatbot over a PDF | LangChain, ChromaDB, RAG, prompt engineering |
-| [04-pdf-chatbot-UI](./04-pdf-chatbot-UI) | Web app to upload any text-based PDF and chat with it | Streamlit, caching, session state |
+| PDF Chatbot: [terminal](./03-pdf-chatbot) and [web app](./04-pdf-chatbot-UI) | Ask questions about a PDF; the web app lets you upload your own text-based PDF | LangChain, ChromaDB, RAG, Streamlit |
 
 ## Getting started
 
